@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Habiba Nashat</title>
+<link rel="icon" href="Golden Sunflower Bloom.png">
+<meta name="description" content="Habiba Nashat — Frontend Developer building interactive, responsive and visually clean web experiences with React.js and JavaScript." />
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="F.png">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+
+</head>
+
+<body class="is-loading antialiased">
+
+<!-- ============================ LOADER ============================ -->
+<div id="loader">
+  <div class="relative flex flex-col items-center px-8">
+
+    <!-- sunflower mark -->
+    <svg id="loaderMark" class="mb-7 h-[62px] w-[62px] overflow-visible" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <g id="petals" stroke="#D4A017" stroke-width="1.6" stroke-linecap="round">
+        <!-- petals generated below by JS -->
+      </g>
+      <circle id="markCore" cx="50" cy="50" r="9.5" fill="#D4A017" />
+      <circle id="markCoreRing" cx="50" cy="50" r="15" stroke="#3A3226" stroke-opacity=".35" stroke-width="1" />
+    </svg>
+
+    <!-- wordmark -->
+    <div id="wordmark" class="serif flex items-end text-[clamp(3.2rem,12vw,7rem)] leading-[.9] font-light tracking-[-.02em] text-[#3A3226]">
+      <span class="mask-h"><span class="lt">H</span></span>
+      <span class="mask-h"><span class="lt">a</span></span>
+      <span class="mask-h"><span class="lt">b</span></span>
+      <span class="mask-h"><span class="lt">i</span></span>
+      <span class="mask-h"><span class="lt">b</span></span>
+      <span class="mask-h"><span class="lt italic text-[#D4A017]">a</span></span>
+    </div>
+
+    <div class="mt-8 h-px w-[min(340px,70vw)] bg-[#3A3226]/10">
+      <div id="loaderLine" class="h-px w-full bg-[#D4A017]" style="transform:scaleX(0)"></div>
+    </div>
+
+    <p id="loaderSub" class="tk mt-6 text-[9px] font-medium text-[#6B6455]">Frontend Developer</p>
+  </div>
+</div>
+
+<!-- ============================ NAVBAR ============================ -->
+<header id="nav" class="fixed inset-x-0 top-0 z-[60] bg-white md:bg-transparent">
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-[120px] bg-gradient-to-b from-white via-white/80 to-transparent"></div>
+  <nav class="relative mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 sm:px-10 md:py-7">
+    <a href="#home" data-nav class="group flex items-center gap-2">
+      <svg class="h-[18px] w-[18px]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <g stroke="#D4A017" stroke-width="5" stroke-linecap="round">
+          <line x1="50" y1="6" x2="50" y2="26"/><line x1="94" y1="50" x2="74" y2="50"/>
+          <line x1="50" y1="94" x2="50" y2="74"/><line x1="6" y1="50" x2="26" y2="50"/>
+          <line x1="81" y1="19" x2="67" y2="33"/><line x1="81" y1="81" x2="67" y2="67"/>
+          <line x1="19" y1="81" x2="33" y2="67"/><line x1="19" y1="19" x2="33" y2="33"/>
+        </g>
+        <circle cx="50" cy="50" r="13" fill="#D4A017"/>
+      </svg>
+      <span class="serif text-[15px] tracking-tight text-[#3A3226]">Habiba</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 text-[11px] font-medium md:flex lg:gap-9">
+      <li><a href="#home"      data-nav data-section="home"      class="nav-link tk">Home</a></li>
+      <li><a href="#about"     data-nav data-section="about"     class="nav-link tk">About</a></li>
+      <li><a href="#services"  data-nav data-section="services"  class="nav-link tk">Services</a></li>
+      <li><a href="#portfolio" data-nav data-section="portfolio" class="nav-link tk">Portfolio</a></li>
+      <li><a href="#contact"   data-nav data-section="contact"   class="nav-link tk">Contact</a></li>
+    </ul>
+
+    <button id="burger" class="relative z-50 flex flex-col justify-between md:hidden" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- keeps Home content clear of the fixed navbar on small screens -->
+<div id="navSpacer" class="h-[54px] md:hidden" aria-hidden="true"></div>
+
+<div id="mobileMenu" class="md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+  <ul class="mx-auto w-full max-w-[1400px] px-2">
+    <li><a href="#home"      data-nav class="m-link">Home</a></li>
+    <li><a href="#about"     data-nav class="m-link">About</a></li>
+    <li><a href="#services"  data-nav class="m-link">Services</a></li>
+    <li><a href="#portfolio" data-nav class="m-link">Portfolio</a></li>
+    <li><a href="#contact"   data-nav class="m-link">Contact</a></li>
+  </ul>
+  <p class="tk mx-auto mt-16 w-full max-w-[1400px] px-2 text-[9px] text-[#6B6455]">Frontend Developer — Cairo</p>
+</div>
+
+<!-- ============================ FLOATING STARS ============================ -->
+<div id="stars" aria-hidden="true"></div>
+
+<!-- ============================ TRAVELING PHOTO ============================ -->
+<div id="flyPhoto">
+  <div class="photo-inner" id="photoInner">
+    <svg class="petal-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <g id="ringPetals" stroke="#D4A017" stroke-width="1" stroke-opacity=".75"></g>
+    </svg>
+    <div class="photo-mask" id="photoMask">
+      <img src="H.jpeg" alt="Portrait of Habiba Nashat" id="heroImg" />
+      <div class="photo-tint"></div>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- ============================ HOME ============================ -->
+<section id="home" class="relative min-h-[100svh] w-full overflow-hidden">
+
+  <!-- background line-art sunflower -->
+  <svg id="bgFlower" class="pointer-events-none absolute -right-[18vw] -top-[14vw] h-[58vw] w-[58vw] opacity-[.13] md:-right-[10vw]" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <g id="bigPetals" stroke="#D4A017" stroke-width="1.1"></g>
+    <circle cx="200" cy="200" r="52" stroke="#D4A017" stroke-width="1.1"/>
+    <circle cx="200" cy="200" r="36" stroke="#3A3226" stroke-opacity=".5" stroke-width=".8"/>
+  </svg>
+
+  <!-- soft warm wash -->
+  <div class="pointer-events-none absolute right-0 top-0 h-[70vh] w-[70vw] rounded-full bg-[#D4A017]/[.045] blur-[120px]"></div>
+
+  <!-- thin vertical rule -->
+  <div class="edge-line pointer-events-none absolute left-5 top-0 hidden h-full w-px sm:left-10 lg:block"></div>
+
+  <div class="relative z-[1] mx-auto grid min-h-[100svh] max-w-[1400px] grid-cols-1 items-center gap-10 px-5 pb-20 pt-10 sm:px-10 sm:pt-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:pb-0 lg:pt-24">
+
+    <!-- text column -->
+    <div id="heroText" class="relative order-2 lg:order-1">
+
+      <div class="mask mb-7">
+        <div class="hero-rev flex items-center gap-3">
+          <span class="h-px w-10 bg-[#D4A017]"></span>
+         
+        </div>
+      </div>
+
+      <h1 class="serif text-[clamp(2.9rem,8.4vw,6.4rem)] font-light leading-[.92] tracking-[-.025em]">
+        <span class="mask-h"><span class="hero-rev block">Habiba</span></span>
+        <span class="mask-h"><span class="hero-rev block italic text-[#D4A017]">Nashat</span></span>
+      </h1>
+
+      <div class="mask mt-7">
+        <p class="hero-rev flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium tracking-[.18em] text-[#3A3226] uppercase sm:text-[12px]">
+          <span>Frontend Developer</span>
+          <span class="text-[#D4A017]">|</span>
+          <span>React.js</span>
+          <span class="text-[#D4A017]">|</span>
+          
+        </p>
+      </div>
+
+      <div class="mask mt-8 max-w-[520px]">
+        <p class="hero-rev text-[15px] leading-[1.85] text-[#6B6455] sm:text-[16px]">
+          I design and build fast, accessible interfaces where structure, motion and detail
+          work together. My focus is turning complex ideas into clean, reusable components
+          and experiences that simply feel right on every screen.
+        </p>
+      </div>
+
+      <div class="mask mt-11">
+        <div class="hero-rev flex flex-wrap items-center gap-3 sm:gap-4">
+          <a href="#portfolio" data-nav class="btn group inline-flex items-center gap-3 border border-[#D4A017] bg-[#D4A017] px-7 py-4 text-[10.5px] font-semibold tracking-[.2em] text-white uppercase transition-colors duration-500 hover:text-[#3A3226]">
+            <span class="btn-fill bg-white"></span>
+            View My Work
+            <svg class="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+          </a>
+          <a href="#contact" class="btn inline-flex items-center gap-3 border border-[#3A3226]/25 px-7 py-4 text-[10.5px] font-semibold tracking-[.2em] text-[#3A3226] uppercase transition-colors duration-500 hover:border-[#3A3226] hover:text-white">
+            <span class="btn-fill bg-[#3A3226]"></span>
+            Contact Me
+          </a>
+        </div>
+      </div>
+
+      <!-- scroll cue -->
+      <div id="scrollCue" class="mt-16 hidden items-center gap-3 lg:flex">
+        <span class="relative block h-9 w-px overflow-hidden bg-[#3A3226]/15">
+          <span id="cueDot" class="absolute left-0 top-0 block h-3 w-px bg-[#D4A017]"></span>
+        </span>
+        <span class="tk text-[9px] text-[#6B6455]">Scroll</span>
+      </div>
+    </div>
+
+    <!-- photo column : SLOT (the real photo is the fixed #flyPhoto) -->
+    <div class="relative order-1 flex justify-center lg:order-2 lg:justify-end">
+      <div class="relative">
+        <div id="slotHome" class="h-[clamp(300px,64vw,470px)] w-[clamp(240px,52vw,382px)]"></div>
+
+        <!-- sparkles -->
+        <div id="sparkles" class="pointer-events-none absolute inset-0">
+          <svg class="sparkle -left-7 top-4 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 8.2 3.8 11.1 12 12-8.2.9-11.1 3.8-12 12-.9-8.2-3.8-11.1-12-12C8.2 11.1 11.1 8.2 12 0z"/></svg>
+          <svg class="sparkle -right-3 top-[18%] h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 8.2 3.8 11.1 12 12-8.2.9-11.1 3.8-12 12-.9-8.2-3.8-11.1-12-12C8.2 11.1 11.1 8.2 12 0z"/></svg>
+          <svg class="sparkle -bottom-2 left-[14%] h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 8.2 3.8 11.1 12 12-8.2.9-11.1 3.8-12 12-.9-8.2-3.8-11.1-12-12C8.2 11.1 11.1 8.2 12 0z"/></svg>
+          <svg class="sparkle -right-9 bottom-[22%] h-[14px] w-[14px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.9 8.2 3.8 11.1 12 12-8.2.9-11.1 3.8-12 12-.9-8.2-3.8-11.1-12-12C8.2 11.1 11.1 8.2 12 0z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABOUT ============================ -->
+<section id="about" class="has-glow relative w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+
+  <div class="sec-glow" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -left-[12vw] top-1/3 h-[46vw] w-[46vw] rounded-full bg-[#D4A017]/[.04] blur-[130px]"></div>
+
+  <div class="relative z-[1] mx-auto max-w-[1400px] px-5 sm:px-10">
+
+    <!-- section label -->
+    <div class="ab-rev mb-10 flex items-center gap-4 sm:mb-12">
+      <span class="tk text-[9.5px] font-medium text-[#6B6455]">About</span>
+      <span class="h-px flex-1 bg-[#3A3226]/12"></span>
+      <span class="serif text-[13px] italic text-[#D4A017]">since the first line of code</span>
+    </div>
+
+    <div class="grid grid-cols-1 items-start gap-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+
+      <!-- photo landing slot -->
+      <div class="relative flex justify-center lg:sticky lg:top-32 lg:justify-start">
+        <div class="relative">
+          <div id="slotAbout" class="h-[clamp(280px,58vw,420px)] w-[clamp(220px,46vw,330px)]"></div>
+          <div class="ab-rev pointer-events-none absolute -bottom-6 -right-4 hidden items-center gap-2 bg-white/90 px-4 py-3 sm:flex">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#D4A017]"></span>
+          
+          </div>
+        </div>
+      </div>
+
+      <!-- text -->
+      <div class="max-w-[640px]">
+        <h2 class="serif mb-9 text-[clamp(2rem,4.4vw,3.35rem)] font-light leading-[1.08] tracking-[-.02em]">
+          <span class="mask-h"><span class="ab-line block">Interfaces built with</span></span>
+          <span class="mask-h"><span class="ab-line block">intention, <span class="italic text-[#D4A017]">not noise</span>.</span></span>
+        </h2>
+
+        <p class="ab-rev text-[16px] leading-[1.95] text-[#6B6455] sm:text-[17px]">
+          I’m a Frontend Developer focused on creating interactive, responsive, and visually clean
+          web experiences. I enjoy solving UI problems, building reusable components, and improving
+          user experience.
+        </p>
+
+        <!-- education -->
+        <div class="ab-rev mt-12 border-l border-[#D4A017]/45 pl-6 sm:pl-8">
+          <span class="tk mb-4 block text-[9px] font-semibold text-[#D4A017]">Education</span>
+          <h3 class="serif text-[19px] leading-snug text-[#3A3226] sm:text-[22px]">
+            Pearson BTEC International Level 3 Diploma in Information Technology
+          </h3>
+          <p class="mt-3 text-[14.5px] leading-[1.8] text-[#6B6455]">
+            Distinction across all 5 units, including
+            <span class="font-medium text-[#3A3226]">Full Stack Development</span> and
+            <span class="font-medium text-[#3A3226]">Web Development</span>.
+          </p>
+        </div>
+
+        <div class="ab-rev mt-10 flex flex-wrap items-center gap-3">
+          <a href="CV/Habiba_Nashat_CV.pdf" target="_blank" rel="noopener noreferrer" class="cv-btn cv-btn-solid">Show CV</a>
+          <a href="CV/Habiba_Nashat_CV.pdf" download="Habiba_Nashat_CV.pdf" class="cv-btn cv-btn-line">Download CV</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- currently working with — compact zigzag timeline -->
+    <div id="techTimeline" class="relative mt-16 sm:mt-20">
+      <div class="ab-rev mb-6 flex items-center gap-4 sm:mb-8">
+        <span class="tk text-[9.5px] font-medium text-[#6B6455]">Currently working with</span>
+        <span class="h-px flex-1 bg-[#3A3226]/12"></span>
+        <span class="serif text-[13px] italic text-[#D4A017]">tools, not trends</span>
+      </div>
+
+      <div class="relative mx-auto max-w-[720px]">
+        <div id="tlTrack" aria-hidden="true"><div id="tlFill"></div></div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:w-1/2 md:justify-end md:py-2.5 md:pl-0 md:pr-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-auto md:right-0 md:translate-x-1/2"></span>
+          <div class="max-w-[240px] md:text-right">
+            <span class="tk text-[9px] text-[#D4A017]">01</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">React.js</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Component architecture, hooks, and reusable UI systems.</p>
+          </div>
+        </div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:ml-auto md:w-1/2 md:py-2.5 md:pl-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-0 md:translate-x-[-50%]"></span>
+          <div class="max-w-[240px]">
+            <span class="tk text-[9px] text-[#D4A017]">02</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">JavaScript ES6+</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Modules, async flow, and a quiet command of the DOM.</p>
+          </div>
+        </div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:w-1/2 md:justify-end md:py-2.5 md:pl-0 md:pr-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-auto md:right-0 md:translate-x-1/2"></span>
+          <div class="max-w-[240px] md:text-right">
+            <span class="tk text-[9px] text-[#D4A017]">03</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">Tailwind CSS</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Utility-first styling that stays consistent.</p>
+          </div>
+        </div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:ml-auto md:w-1/2 md:py-2.5 md:pl-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-0 md:translate-x-[-50%]"></span>
+          <div class="max-w-[240px]">
+            <span class="tk text-[9px] text-[#D4A017]">04</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">Responsive UI</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Layouts that hold from a handset to a wide display.</p>
+          </div>
+        </div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:w-1/2 md:justify-end md:py-2.5 md:pl-0 md:pr-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-auto md:right-0 md:translate-x-1/2"></span>
+          <div class="max-w-[240px] md:text-right">
+            <span class="tk text-[9px] text-[#D4A017]">05</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">Accessibility</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Semantic structure, keyboard paths, real contrast.</p>
+          </div>
+        </div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:ml-auto md:w-1/2 md:py-2.5 md:pl-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-0 md:translate-x-[-50%]"></span>
+          <div class="max-w-[240px]">
+            <span class="tk text-[9px] text-[#D4A017]">06</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">PHP</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Server-side fundamentals: routing, sessions, templating.</p>
+          </div>
+        </div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:w-1/2 md:justify-end md:py-2.5 md:pl-0 md:pr-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-auto md:right-0 md:translate-x-1/2"></span>
+          <div class="max-w-[240px] md:text-right">
+            <span class="tk text-[9px] text-[#D4A017]">07</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">Laravel</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Structured back-ends with Eloquent and migrations.</p>
+          </div>
+        </div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:ml-auto md:w-1/2 md:py-2.5 md:pl-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-0 md:translate-x-[-50%]"></span>
+          <div class="max-w-[240px]">
+            <span class="tk text-[9px] text-[#D4A017]">08</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">Java</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Object-oriented foundations and clean decomposition.</p>
+          </div>
+        </div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:w-1/2 md:justify-end md:py-2.5 md:pl-0 md:pr-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-auto md:right-0 md:translate-x-1/2"></span>
+          <div class="max-w-[240px] md:text-right">
+            <span class="tk text-[9px] text-[#D4A017]">09</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">Python</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Readable scripting and automation, easy to maintain.</p>
+          </div>
+        </div>
+
+        <div class="tl-item relative flex justify-start py-2 pl-10 md:ml-auto md:w-1/2 md:py-2.5 md:pl-12">
+          <span class="tl-dot absolute left-[6px] top-1/2 -translate-y-1/2 md:left-0 md:translate-x-[-50%]"></span>
+          <div class="max-w-[240px]">
+            <span class="tk text-[9px] text-[#D4A017]">10</span>
+            <h3 class="serif mt-1 text-[16px] font-light tracking-tight text-[#3A3226] sm:text-[18px]">Bootstrap</h3>
+            <p class="mt-1 text-[12px] leading-[1.55] text-[#6B6455]">Fast, consistent prototyping on a proven grid.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SERVICES ============================ -->
+<section id="services" class="has-glow relative w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+  <div class="sec-glow" aria-hidden="true"></div>
+
+  <div class="relative z-[1] mx-auto max-w-[1400px] px-5 sm:px-10">
+    <div class="reveal mb-10 flex items-center gap-4 sm:mb-12">
+      <span class="tk text-[9.5px] font-medium text-[#6B6455]">Services</span>
+      <span class="h-px flex-1 bg-[#3A3226]/12"></span>
+      <span class="serif text-[13px] italic text-[#D4A017]">what I bring to the work</span>
+    </div>
+
+    <h2 class="reveal serif mb-10 max-w-[720px] text-[clamp(2rem,4.4vw,3.35rem)] font-light leading-[1.08] tracking-[-.02em] sm:mb-12">
+      My <span class="italic text-[#D4A017]">Services</span>
+    </h2>
+
+    <div class="flex flex-col gap-4">
+      <article class="svc2 reveal">
+        <span class="svc2-num serif">01</span>
+        <div class="svc2-body">
+          <h3 class="serif text-[26px] font-light tracking-tight text-[#3A3226] sm:text-[30px]">Web Development</h3>
+          <p class="mt-3 max-w-[520px] text-[14.5px] leading-[1.8] text-[#6B6455]">Responsive websites and interactive web apps, written as clean, reusable code that works on every screen.</p>
+        </div>
+        <ul class="svc2-tags flex flex-wrap gap-2"><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">HTML</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">CSS</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">JavaScript</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">React</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">Tailwind</li></ul>
+      </article>
+      <article class="svc2 reveal">
+        <span class="svc2-num serif">02</span>
+        <div class="svc2-body">
+          <h3 class="serif text-[26px] font-light tracking-tight text-[#3A3226] sm:text-[30px]">UI/UX Design</h3>
+          <p class="mt-3 max-w-[520px] text-[14.5px] leading-[1.8] text-[#6B6455]">Clean, intuitive interfaces with clear layouts and navigation, so every interaction feels simple and natural.</p>
+        </div>
+        <ul class="svc2-tags flex flex-wrap gap-2"><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">Wireframes</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">Responsive UI</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">Visual consistency</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">Figma (basic)</li></ul>
+      </article>
+      <article class="svc2 reveal">
+        <span class="svc2-num serif">03</span>
+        <div class="svc2-body">
+          <h3 class="serif text-[26px] font-light tracking-tight text-[#3A3226] sm:text-[30px]">Teaching &amp; Mentoring</h3>
+          <p class="mt-3 max-w-[520px] text-[14.5px] leading-[1.8] text-[#6B6455]">I have worked as an instructor, teaching students the web stack from the basics up to building real projects.</p>
+        </div>
+        <ul class="svc2-tags flex flex-wrap gap-2"><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">HTML</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">CSS</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">JavaScript</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">React</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">Bootstrap</li><li class="rounded-full border border-[#3A3226]/15 bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#6B6455]">Python</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PORTFOLIO ============================ -->
+<section id="portfolio" class="has-glow relative w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+  <div class="sec-glow" aria-hidden="true"></div>
+
+  <div class="relative z-[1] mx-auto max-w-[1400px] px-5 sm:px-10">
+    <div class="reveal mb-10 flex items-center gap-4 sm:mb-12">
+      <span class="tk text-[9.5px] font-medium text-[#6B6455]">Portfolio</span>
+      <span class="h-px flex-1 bg-[#3A3226]/12"></span>
+      <span class="serif text-[13px] italic text-[#D4A017]">selected work</span>
+    </div>
+
+    <h2 class="reveal serif mb-10 max-w-[720px] text-[clamp(2rem,4.4vw,3.35rem)] font-light leading-[1.08] tracking-[-.02em] sm:mb-12">
+      A few things, <span class="italic text-[#D4A017]">built with care.</span>
+    </h2>
+
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-8 lg:gap-10">
+
+      <article class="proj reveal">
+        <a href="https://habibanashat.github.io/E-Commerce/" target="_blank" rel="noopener noreferrer" class="proj-frame block" aria-label="Open Velora">
+          <div class="proj-img"><img src="IMG/velora.jpg" alt="Screenshot of Velora, e-commerce storefront" loading="lazy" /></div>
+        </a>
+        <div class="pt-6">
+          <span class="tk text-[9px] text-[#D4A017]">01 — Storefront</span>
+          <h3 class="serif mt-2 text-[1.6rem] font-light leading-tight text-[#3A3226]">Velora</h3>
+          <p class="mt-3 max-w-[520px] text-[14.5px] leading-[1.8] text-[#6B6455]">Product listing built on live DummyJSON data. Search, category, price and rating filters, sorting, pagination, product page, wishlist and a cart saved in localStorage.</p>
+          <ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">React</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">React Router</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">Vite</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">CSS3</li></ul>
+          <span class="proj-line mt-6"></span>
+          <div class="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a href="https://habibanashat.github.io/E-Commerce/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[.2em] text-[#3A3226] uppercase">Live Demo <svg class="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+            <a href="https://github.com/habibanashat/E-Commerce" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[.2em] text-[#6B6455] uppercase hover:text-[#3A3226]">Source Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <a href="https://habibanashat.github.io/Task-1/" target="_blank" rel="noopener noreferrer" class="proj-frame block" aria-label="Open Planora">
+          <div class="proj-img"><img src="IMG/planora.jpg" alt="Screenshot of Planora, task dashboard" loading="lazy" /></div>
+        </a>
+        <div class="pt-6">
+          <span class="tk text-[9px] text-[#D4A017]">02 — Dashboard</span>
+          <h3 class="serif mt-2 text-[1.6rem] font-light leading-tight text-[#3A3226]">Planora</h3>
+          <p class="mt-3 max-w-[520px] text-[14.5px] leading-[1.8] text-[#6B6455]">Task workspace with a drag and drop Kanban board, deadline highlighting, search and filters, a calendar view, analytics and CSV export. Data is saved in the browser.</p>
+          <ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">React</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">Bootstrap</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">Context API</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">Vite</li></ul>
+          <span class="proj-line mt-6"></span>
+          <div class="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a href="https://habibanashat.github.io/Task-1/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[.2em] text-[#3A3226] uppercase">Live Demo <svg class="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+            <a href="https://github.com/habibanashat/Task-1" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[.2em] text-[#6B6455] uppercase hover:text-[#3A3226]">Source Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <a href="https://habibanashat.github.io/mealboard/" target="_blank" rel="noopener noreferrer" class="proj-frame block" aria-label="Open Mealboard">
+          <div class="proj-img"><img src="IMG/mealboard.jpg" alt="Screenshot of Mealboard, recipe finder" loading="lazy" /></div>
+        </a>
+        <div class="pt-6">
+          <span class="tk text-[9px] text-[#D4A017]">03 — Web app</span>
+          <h3 class="serif mt-2 text-[1.6rem] font-light leading-tight text-[#3A3226]">Mealboard</h3>
+          <p class="mt-3 max-w-[520px] text-[14.5px] leading-[1.8] text-[#6B6455]">Recipe finder and weekly meal planner using the free TheMealDB API. Debounced search, categories, favourites, a 7-day planner and a shopping list.</p>
+          <ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">React</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">React Router</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">REST API</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">Vite</li></ul>
+          <span class="proj-line mt-6"></span>
+          <div class="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a href="https://habibanashat.github.io/mealboard/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[.2em] text-[#3A3226] uppercase">Live Demo <svg class="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+            <a href="https://github.com/habibanashat/mealboard" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[.2em] text-[#6B6455] uppercase hover:text-[#3A3226]">Source Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <a href="https://habibanashat.github.io/H/" target="_blank" rel="noopener noreferrer" class="proj-frame block" aria-label="Open DARA Estates">
+          <div class="proj-img"><img src="IMG/dara.jpg" alt="Screenshot of DARA Estates, real-estate website" loading="lazy" /></div>
+        </a>
+        <div class="pt-6">
+          <span class="tk text-[9px] text-[#D4A017]">04 — Real Estate</span>
+          <h3 class="serif mt-2 text-[1.6rem] font-light leading-tight text-[#3A3226]">DARA Estates</h3>
+          <p class="mt-3 max-w-[520px] text-[14.5px] leading-[1.8] text-[#6B6455]">Real-estate marketplace for homes across Egypt. Property listings with buy and rent search by keyword, location and type, plus favourites and a contact section.</p>
+          <ul class="mt-4 flex flex-wrap gap-2"><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">HTML</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">Tailwind CSS</li><li class="rounded-full border border-[#3A3226]/15 px-3 py-1 text-[10.5px] font-medium text-[#6B6455]">JavaScript</li></ul>
+          <span class="proj-line mt-6"></span>
+          <div class="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a href="https://habibanashat.github.io/H/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[.2em] text-[#3A3226] uppercase">Live Demo <svg class="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+            <a href="https://github.com/habibanashat/H" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[.2em] text-[#6B6455] uppercase hover:text-[#3A3226]">Source Code</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section id="contact" class="relative w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+  <div class="relative z-[1] mx-auto max-w-[1400px] px-5 sm:px-10">
+    <div class="reveal mb-10 flex items-center gap-4 sm:mb-12">
+      <span class="tk text-[9.5px] font-medium text-[#6B6455]">Contact</span>
+      <span class="h-px flex-1 bg-[#3A3226]/12"></span>
+      <span class="serif text-[13px] italic text-[#D4A017]">a conversation, not a formality</span>
+    </div>
+
+    <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-[.9fr_1.1fr] lg:gap-24">
+
+      <div>
+        <h2 class="reveal serif text-[clamp(2rem,4.4vw,3.35rem)] font-light leading-[1.08] tracking-[-.02em]">
+          Let’s make something <span class="italic text-[#D4A017]">considered.</span>
+        </h2>
+        <p class="reveal mt-7 max-w-[420px] text-[15px] leading-[1.85] text-[#6B6455]">
+          For new projects, collaborations, or a focused conversation about an interface that needs to work harder — write, call, or send a message.
+        </p>
+
+        <ul class="reveal mt-12 space-y-7">
+          <li>
+            <span class="tk mb-2 block text-[9px] text-[#D4A017]">Email</span>
+            <a href="mailto:habibanashat630@gmail.com" class="text-[16px] text-[#3A3226] transition-colors duration-300 hover:text-[#D4A017]">habibanashat630@gmail.com</a>
+          </li>
+          <li>
+            <span class="tk mb-2 block text-[9px] text-[#D4A017]">Phone</span>
+            <a href="tel:+201098203270" class="text-[16px] text-[#3A3226] transition-colors duration-300 hover:text-[#D4A017]">01098203270</a>
+          </li>
+          <li>
+            <span class="tk mb-2 block text-[9px] text-[#D4A017]">WhatsApp</span>
+            <a href="https://wa.me/201098203270" target="_blank" rel="noopener noreferrer" class="text-[16px] text-[#3A3226] transition-colors duration-300 hover:text-[#D4A017]">Message on WhatsApp</a>
+          </li>
+        </ul>
+
+        <div class="reveal mt-12 flex items-center gap-3">
+          <a class="soc" href="https://github.com/habibanashat" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.486 2 12.021c0 4.425 2.865 8.18 6.839 9.504.5.093.682-.217.682-.483 0-.237-.009-.866-.013-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.467-1.11-1.467-.908-.622.069-.61.069-.61 1.004.071 1.532 1.033 1.532 1.033.892 1.532 2.341 1.089 2.91.833.091-.648.35-1.09.636-1.341-2.22-.253-4.555-1.113-4.555-4.952 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.56 9.56 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.944.359.31.679.922.679 1.859 0 1.341-.012 2.421-.012 2.75 0 .268.18.58.688.481A10.02 10.02 0 0 0 22 12.021C22 6.486 17.523 2 12 2z"/></svg>
+          </a>
+          <a class="soc" href="https://www.linkedin.com/in/habiba-nashat-601a47252?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg class="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <form id="contactForm" class="reveal" action="https://api.web3forms.com/submit" method="POST" accept-charset="UTF-8" aria-busy="false">
+        <!-- ONE STEP LEFT: paste the free Web3Forms access key below (see the note Habiba received) -->
+        <input type="hidden" name="access_key" id="accessKey" value="e90354bb-20b5-423d-8d29-8867a71f885f" />
+        <input type="hidden" name="subject" value="Portfolio enquiry - Habiba Nashat" />
+        <input type="hidden" name="from_name" value="Portfolio Contact Form" />
+        <input type="text" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <label class="mb-8 block">
+          <span class="tk text-[9px] text-[#6B6455]">Name</span>
+          <input class="field mt-1" type="text" name="name" placeholder="Your name" required maxlength="120" autocomplete="name" />
+        </label>
+        <label class="mb-8 block">
+          <span class="tk text-[9px] text-[#6B6455]">Email</span>
+          <input class="field mt-1" type="email" name="email" placeholder="you@studio.com" required maxlength="254" autocomplete="email" />
+        </label>
+        <label class="mb-8 block">
+          <span class="tk text-[9px] text-[#6B6455]">Message</span>
+          <textarea class="field mt-1" name="message" placeholder="Tell me a little about the project." required maxlength="10000"></textarea>
+        </label>
+
+        <button id="contactSubmit" type="submit" class="btn group mt-4 inline-flex items-center gap-3 border border-[#D4A017] bg-[#D4A017] px-8 py-4 text-[10.5px] font-semibold tracking-[.2em] text-white uppercase transition-colors duration-500 hover:text-[#3A3226] disabled:cursor-wait disabled:opacity-60">
+          <span class="btn-fill bg-white"></span>
+          <span id="contactSubmitLabel">Send Message</span>
+          <svg class="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg>
+        </button>
+        <p id="formNote" class="mt-5 min-h-[1.25rem] text-[13px] leading-relaxed text-[#6B6455]" role="status" aria-live="polite" aria-atomic="true"></p>
+
+        <!-- success confirmation — revealed by GSAP only after a verified delivery -->
+        <div id="formSuccess" hidden class="mt-5 flex items-start gap-3.5 border-l-2 border-[#D4A017] bg-[#D4A017]/[.07] px-5 py-4">
+          <span id="formSuccessMark" class="mt-[1px] flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-full bg-[#D4A017]">
+            <svg class="h-[11px] w-[11px] overflow-visible" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path id="formSuccessTick" d="M3.4 8.3 6.4 11.3 12.6 4.9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16" stroke-dashoffset="16"/>
+            </svg>
+          </span>
+          <p class="text-[13.5px] leading-[1.65] text-[#3A3226]">
+            Message sent successfully!
+          </p>
+        </div>
+
+        <div id="contactRecovery" hidden class="mt-3 text-[13px] leading-relaxed text-[#6B6455]">
+          <button id="contactHostedSubmit" type="submit" class="cursor-pointer underline decoration-[#D4A017] underline-offset-4 hover:text-[#3A3226]">Try again</button>
+          <span>or</span>
+          <a href="mailto:habibanashat630@gmail.com" class="underline decoration-[#D4A017] underline-offset-4 hover:text-[#3A3226]">email me directly</a>.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  /* =====================================================================
+     CONTACT FORM - real delivery through Web3Forms.
+
+       action = https://api.web3forms.com/submit  (POST, JSON)
+
+     One setup value lives in the hidden "access_key" input above: the free
+     key tied to Habiba's inbox. The page reports "Message sent successfully!"
+     only when the endpoint confirms the send, and a plain error otherwise.
+     ===================================================================== */
+  (() => {
+    const form = document.getElementById("contactForm");
+    if(!form) return;
+
+    const note = document.getElementById("formNote");
+    const banner = document.getElementById("formSuccess");
+    const mark = document.getElementById("formSuccessMark");
+    const tick = document.getElementById("formSuccessTick");
+    const submit = document.getElementById("contactSubmit");
+    const submitLabel = document.getElementById("contactSubmitLabel");
+    const recovery = document.getElementById("contactRecovery");
+    const fields = Array.from(form.querySelectorAll(".field"));
+    const hasGSAP = typeof window.gsap !== "undefined";
+
+    let hideTimer = null;
+
+    function showNote(message, isError){
+      banner.hidden = true;
+      note.textContent = message;
+      note.style.color = isError ? "#9C3529" : "#6B6455";
+      note.dataset.state = isError ? "error" : "info";
+    }
+    function clearNote(){
+      note.textContent = "";
+      note.dataset.state = "";
+      recovery.hidden = true;
+    }
+    function setBusy(busy){
+      form.setAttribute("aria-busy", String(busy));
+      if(submit) submit.disabled = busy;
+      if(submitLabel) submitLabel.textContent = busy ? "Sending…" : "Send Message";
+      fields.forEach(f => { f.readOnly = busy; });
+    }
+
+    /* ---- success: confirmed delivery only ---- */
+    function showSuccess(){
+      clearNote();
+      form.reset();
+      banner.hidden = false;
+      banner.dataset.state = "success";
+
+      if(!hasGSAP) return;
+      const tl = gsap.timeline();
+      clearTimeout(hideTimer);
+      gsap.killTweensOf([banner, mark, tick]);
+
+      tl.set(banner, {opacity:0, y:14, scale:.985, transformOrigin:"left center"})
+        .to(banner, {opacity:1, y:0, scale:1, duration:.75, ease:"expo.out"})
+        .fromTo(mark, {scale:0}, {scale:1, duration:.55, ease:"back.out(2.4)"}, "-=.5")
+        .fromTo(tick, {strokeDashoffset:16}, {strokeDashoffset:0, duration:.45, ease:"power2.out"}, "-=.3");
+
+      /* stay a few seconds, then fade away */
+      hideTimer = setTimeout(()=>{
+        gsap.to(banner, {
+          opacity:0, y:-8, duration:.5, ease:"power2.in",
+          onComplete(){ banner.hidden = true; gsap.set(banner,{opacity:1,y:0}); }
+        });
+      }, 6000);
+    }
+
+    form.addEventListener("submit", (event)=>{
+      event.preventDefault();
+      fields.forEach(f => { f.value = f.value.trim(); });
+
+      const honey = form.elements.namedItem("botcheck");
+      if(honey && honey.value.trim()){
+        form.reset();                               // bot — drop quietly
+        return;
+      }
+
+      if(navigator.onLine === false){
+        showNote("You appear to be offline. Reconnect and try again, or email me directly.", true);
+        recovery.hidden = false;
+        return;
+      }
+
+      const key = (form.elements.namedItem("access_key").value || "").trim();
+      if(!key || key === "PASTE_ACCESS_KEY_HERE"){
+        showNote("This form is not connected yet. Please email me directly.", true);
+        recovery.hidden = false;
+        return;
+      }
+
+      setBusy(true);
+      showNote("Sending your message…");
+
+      const payload = {
+        access_key: key,
+        subject: form.elements.namedItem("subject").value,
+        from_name: form.elements.namedItem("from_name").value,
+        name: form.elements.namedItem("name").value,
+        email: form.elements.namedItem("email").value,
+        message: form.elements.namedItem("message").value
+      };
+
+      fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json().then(data => ({ ok: res.ok, data })).catch(() => ({ ok: res.ok, data: null })))
+      .then(({ ok, data }) => {
+        setBusy(false);
+        if(ok && data && data.success){
+          showSuccess();
+        }else{
+          showNote("Something went wrong while sending. Please try again, or email me directly.", true);
+          recovery.hidden = false;
+        }
+      })
+      .catch(() => {
+        setBusy(false);
+        showNote("Something went wrong while sending. Please try again, or email me directly.", true);
+        recovery.hidden = false;
+      });
+    });
+
+    /* back-button / restore — never leave the form locked */
+    window.addEventListener("pageshow", ()=>{ setBusy(false); });
+  })();
+  </script>
+</section>
+</main>
+
+<footer class="relative bg-white">
+  <div class="relative z-[1] mx-auto max-w-[1400px] px-5 sm:px-10">
+    <div class="h-px w-full bg-[#3A3226]/10"></div>
+    <div class="flex flex-col gap-8 py-10 sm:flex-row sm:items-center sm:justify-between">
+      <p class="serif text-[18px] tracking-tight text-[#3A3226]">Habiba Nashat</p>
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] font-medium">
+        <li><a href="#home" data-nav class="nav-link tk">Home</a></li>
+        <li><a href="#about" data-nav class="nav-link tk">About</a></li>
+        <li><a href="#services" data-nav class="nav-link tk">Services</a></li>
+        <li><a href="#portfolio" data-nav class="nav-link tk">Portfolio</a></li>
+        <li><a href="#contact" data-nav class="nav-link tk">Contact</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <a class="soc" href="https://github.com/habibanashat" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg class="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.486 2 12.021c0 4.425 2.865 8.18 6.839 9.504.5.093.682-.217.682-.483 0-.237-.009-.866-.013-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.467-1.11-1.467-.908-.622.069-.61.069-.61 1.004.071 1.532 1.033 1.532 1.033.892 1.532 2.341 1.089 2.91.833.091-.648.35-1.09.636-1.341-2.22-.253-4.555-1.113-4.555-4.952 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.56 9.56 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.944.359.31.679.922.679 1.859 0 1.341-.012 2.421-.012 2.75 0 .268.18.58.688.481A10.02 10.02 0 0 0 22 12.021C22 6.486 17.523 2 12 2z"/></svg>
+        </a>
+        <a class="soc" href="https://www.linkedin.com/in/habiba-nashat-601a47252?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg class="h-[14px] w-[14px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="tk pb-8 text-[9px] text-[#6B6455]">© 2026 Habiba Nashat </p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
